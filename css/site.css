@@ -1,0 +1,185 @@
+:root {
+  --x: 50vw;
+  --y: 40vh;
+  --r: 260px;
+  --accent: #7fb8dc;
+  --text: #f2f2f0;
+  --muted: #a9a9a4;
+  --darkness: 0.9;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: #0b0b0c;
+  color: var(--text);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #fff; }
+
+/* Background photo, fixed behind everything (works on iOS unlike background-attachment: fixed) */
+.photo {
+  position: fixed; inset: 0; z-index: 0;
+  background: #0b0b0c url("../img/bg-masthead.jpg") center / cover no-repeat;
+}
+
+/* The darkness. A transparent hole follows the pointer: the "flashlight". */
+.dark {
+  position: fixed; inset: 0; z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.15) 45%,
+    rgba(0, 0, 0, calc(var(--darkness) * 0.85)) 80%,
+    rgba(0, 0, 0, var(--darkness)) 100%
+  );
+}
+
+main { position: relative; }
+
+/* Hero sits ABOVE the darkness so it is always readable */
+.hero {
+  position: relative; z-index: 3;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8vh 6vw;
+}
+
+.card {
+  max-width: 640px;
+  padding: 40px 44px;
+  background: rgba(10, 10, 12, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(40px, 7vw, 72px); line-height: 1.05;
+  letter-spacing: -0.03em; font-weight: 700;
+}
+
+.hero h2 {
+  margin: 10px 0 22px; padding-bottom: 14px;
+  font-size: clamp(20px, 2.6vw, 28px); font-weight: 500; letter-spacing: -0.01em;
+  color: var(--accent);
+  border-bottom: 1px solid rgba(127, 184, 220, 0.35);
+}
+
+.card p { margin: 0 0 12px; color: #dcdcd8; }
+.card .lead { font-size: 19px; color: var(--text); }
+
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.links a {
+  padding: 7px 16px; border-radius: 999px;
+  border: 1px solid rgba(127, 184, 220, 0.45);
+  text-decoration: none; font-size: 15px;
+}
+.links a:hover { background: rgba(127, 184, 220, 0.15); }
+
+.hint { margin: 28px 0 0; color: var(--muted); font-size: 14px; letter-spacing: 0.04em; }
+.hint-touch { display: none; }
+
+/* Certifications live UNDER the darkness: you need the light to see them */
+.certs {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  padding: 12vh 6vw 10vh;
+}
+
+.certs h2 {
+  margin: 0 0 40px;
+  font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; font-weight: 700;
+}
+
+.badges {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 28px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  max-width: 1100px;
+}
+
+.badges a {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  height: 100%;
+  padding: 22px 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text); text-decoration: none;
+  transition: transform 0.25s, background 0.25s;
+}
+.badges a:hover, .badges a:focus-visible { transform: translateY(-4px); background: rgba(255, 255, 255, 0.12); }
+.badges img { width: 130px; height: 130px; object-fit: contain; margin-bottom: 14px; }
+.badges span { font-weight: 600; font-size: 15px; line-height: 1.35; }
+.badges small { margin-top: 6px; color: var(--muted); font-size: 13px; }
+
+footer {
+  position: relative; z-index: 3;
+  padding: 30px 6vw; color: var(--muted); font-size: 13px;
+}
+
+/* Touch devices: lighter darkness and bigger light, so nothing is truly lost */
+@media (hover: none) {
+  :root { --darkness: 0.72; --r: 200px; }
+  .hint-mouse { display: none; }
+  .hint-touch { display: inline; }
+}
+
+@media (max-width: 600px) {
+  .card { padding: 28px 24px; }
+}
+
+/* Without JavaScript, show everything */
+.no-js .dark { display: none; }
+
+@media (max-width: 600px) {
+  .badges { gap: 14px; }
+  .badges img { width: 96px; height: 96px; }
+  .badges span { font-size: 14px; }
+}
+
+/* Certification logos hidden in the background photo, revealed only by the light */
+.hidden-logos { position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100svh; z-index: 1; pointer-events: none; overflow: hidden; }
+.hidden-logos .logo {
+  position: absolute;
+  width: clamp(110px, 12vw, 190px); height: auto;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6));
+  opacity: 0.95;
+}
+.hidden-logos .l1 { left: 58%; top: 9%;  transform: rotate(-8deg); }
+.hidden-logos .l2 { left: 84%; top: 34%; transform: rotate(6deg); }
+.hidden-logos .l3 { left: 66%; top: 64%; transform: rotate(-4deg); }
+
+@media (max-width: 900px) {
+  .hidden-logos .l1 { left: 62%; top: 4%; }
+  .hidden-logos .l2 { left: 70%; top: 44%; }
+  .hidden-logos .l3 { left: 8%;  top: 72%; }
+}
+
+/* Profile photo next to the name */
+.who { display: flex; align-items: center; gap: 26px; }
+.avatar {
+  flex: none;
+  width: 132px; height: 132px; border-radius: 50%; object-fit: cover;
+  border: 2px solid rgba(127, 184, 220, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+@media (max-width: 600px) {
+  .who { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .avatar { width: 104px; height: 104px; }
+}
