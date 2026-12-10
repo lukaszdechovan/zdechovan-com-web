@@ -10,5 +10,4 @@ Efekt „baterky“ zosvetľuje zatmavené pozadie okolo kurzora a odhaľuje log
 - `index.html` – nová verzia stránky
 - `css/site.css` – štýly
 - `js/flashlight.js` – efekt baterky za myšou
-- `img/` – pozadie, profilová fotka a logá certifikácií
-- `index-old.html` – predchádzajúca verzia webu (spolu s `css/bootstrap*`, `css/zdechovan.css`, `js/bootstrap*`)
+- `img/` – pozadie (`bg-masthead.jpg`), profilová fotka a logá certifikácií
